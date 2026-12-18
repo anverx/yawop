@@ -498,7 +498,6 @@ arbas
 arbor
 arced
 archi
-arcos
 arcus
 ardeb
 ardor
@@ -556,7 +555,6 @@ aroha
 aroid
 aroma
 arose
-arpas
 arpen
 arrah
 arras
@@ -661,9 +659,7 @@ aural
 aurar
 auras
 aurei
-aures
 auric
-auris
 aurum
 autos
 auxin
@@ -1430,7 +1426,6 @@ bravi
 bravo
 brawl
 brawn
-braws
 braxy
 brays
 braza
@@ -1504,7 +1499,6 @@ brusk
 brust
 brute
 bruts
-buats
 buaze
 bubal
 bubas
@@ -1516,7 +1510,6 @@ buchu
 bucko
 bucks
 bucku
-budas
 buddy
 budge
 budis
@@ -1532,7 +1525,6 @@ buggy
 bugle
 buhls
 buhrs
-buiks
 build
 built
 buist
@@ -1689,7 +1681,6 @@ calli
 calls
 calms
 calmy
-calos
 calpa
 calps
 calve
@@ -1988,7 +1979,6 @@ chyle
 chyme
 chynd
 cibol
-cided
 cider
 cides
 ciels
@@ -2456,7 +2446,6 @@ cuffs
 cuifs
 cuing
 cuish
-cuits
 cukes
 culch
 culet
@@ -2561,7 +2550,6 @@ daggy
 dahls
 daiko
 daily
-daine
 daint
 dairy
 daisy
@@ -2570,7 +2558,6 @@ daled
 dalek
 dales
 dally
-dalts
 daman
 damar
 damas
@@ -2695,7 +2682,6 @@ deice
 deids
 deify
 deign
-deils
 deism
 deist
 deity
@@ -3178,7 +3164,6 @@ dures
 durgy
 durns
 duroc
-duros
 duroy
 durra
 durrs
@@ -3672,7 +3657,6 @@ feoff
 feral
 feres
 feria
-ferly
 fermi
 ferms
 ferns
@@ -3737,7 +3721,6 @@ filed
 filer
 files
 filet
-filii
 filks
 fille
 fillo
@@ -3950,7 +3933,6 @@ forth
 forts
 forty
 forum
-forze
 fossa
 fosse
 fouat
@@ -4090,7 +4072,6 @@ fusee
 fusel
 fuses
 fusil
-fusks
 fussy
 fusts
 fusty
@@ -4164,7 +4145,6 @@ ganev
 gangs
 ganja
 ganof
-gants
 gaols
 gaped
 gaper
@@ -4293,7 +4273,6 @@ gibli
 gibus
 giddy
 gifts
-gighe
 gigot
 gigue
 giing
@@ -4716,7 +4695,6 @@ gyres
 gyron
 gyros
 gyrus
-gytes
 gyved
 gyves
 haafs
@@ -4882,7 +4860,6 @@ heels
 heeze
 hefts
 hefty
-heids
 heigh
 heils
 heirs
@@ -5324,7 +5301,6 @@ inspo
 intel
 inter
 intis
-intra
 intro
 inuit
 inula
@@ -5434,7 +5410,6 @@ jazzy
 jeans
 jeats
 jebel
-jedis
 jeels
 jeeps
 jeers
@@ -5500,7 +5475,6 @@ jobes
 jocko
 jocks
 jocky
-jocos
 jodel
 joeys
 johns
@@ -5730,7 +5704,6 @@ kheda
 kheth
 khets
 khmer
-khoja
 khors
 khoum
 khuds
@@ -6488,7 +6461,6 @@ luxer
 luxes
 lweis
 lyams
-lyart
 lyase
 lycea
 lycee
@@ -8035,7 +8007,6 @@ percs
 perdu
 perdy
 perea
-peres
 peril
 peris
 perks
@@ -8613,7 +8584,6 @@ putts
 putty
 puzel
 pwned
-pyats
 pyets
 pygal
 pygmy
@@ -8648,7 +8618,6 @@ quads
 quaff
 quags
 quail
-quais
 quake
 quaky
 quale
@@ -9164,7 +9133,6 @@ romps
 ronde
 rondo
 roneo
-rones
 ronin
 ronne
 ronte
@@ -9391,7 +9359,6 @@ salto
 salts
 salty
 salue
-salut
 salve
 salvo
 saman
@@ -9411,14 +9378,12 @@ sands
 sandy
 saned
 saner
-sanes
 sanga
 sangh
 sango
 sangs
 sansa
 santo
-sants
 saola
 sapan
 sapid
@@ -9570,7 +9535,6 @@ scums
 scups
 scurf
 scurs
-scuse
 scuta
 scute
 scuts
@@ -9647,7 +9611,6 @@ sente
 senti
 sents
 senvy
-sepad
 sepal
 sepia
 sepic
@@ -10598,7 +10561,6 @@ stowp
 stows
 strad
 strag
-strak
 strap
 straw
 stray
@@ -11351,7 +11313,6 @@ totty
 touch
 tough
 touks
-touns
 toupe
 tours
 touse
@@ -12712,7 +12673,6 @@ zlote
 zloty
 zoaea
 zobos
-zobus
 zocco
 zoeae
 zoeal

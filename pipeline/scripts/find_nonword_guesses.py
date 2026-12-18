@@ -44,6 +44,8 @@ def main() -> None:
             for ln in dj.read_text(encoding="utf-8").splitlines():
                 if ln.strip():
                     r = json.loads(ln)
+                    if not r["word"].isascii():  # English-only check: skip other-alphabet packs (russian)
+                        continue
                     by.setdefault(r["word"].lower(), []).extend(r.get("senses", []))
 
     hits = []

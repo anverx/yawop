@@ -238,12 +238,14 @@ def _fetch_categories(batch: list[str]) -> dict:
             params.update(_last_continue)
         else:
             break
-    return {w: by_title.get(tmap[w], []) for w in batch}
+    return {w: (by_title.get(tmap[w], []), tmap[w]) for w in batch}
 
 
-def fetch(words: list[str], cache: dict) -> None:
-    need_gloss = [w for w in words if "gloss_pos" not in cache.get(w, {})]
-    need_cats = [w for w in words if not cache.get(w, {}).get("cats_done")]
+def fetch(words: list[str], cache: dict, glosses: bool = True, need_page: bool = False) -> None:
+    """need_page: also (re)fetch categories for entries that lack the resolved page title."""
+    need_gloss = [w for w in words if "gloss_pos" not in cache.get(w, {})] if glosses else []
+    need_cats = [w for w in words if not cache.get(w, {}).get("cats_done")
+                 or (need_page and "page" not in cache.get(w, {}))]
     print(f"ru.wiktionary: {len(words)} words | {len(need_gloss)} glosses, {len(need_cats)} categories to fetch",
           file=sys.stderr)
     for i in range(0, len(need_gloss), BATCH):
@@ -261,7 +263,7 @@ def fetch(words: list[str], cache: dict) -> None:
         cats = _fetch_categories(batch)
         for w in batch:
             e = cache.setdefault(w, {})
-            e["cats"] = cats[w]
+            e["cats"], e["page"] = cats[w]  # page = title after redirects (домов -> дом)
             e["cats_done"] = True
         time.sleep(0.3)
         if i % (BATCH * 10) == 0:
@@ -286,6 +288,23 @@ def main() -> int:
 
     cache_path = Path(args.cache)
     cache = json.loads(cache_path.read_text("utf-8")) if cache_path.exists() else {}
+
+    # 0. Plural look-alikes build_russian blocked as guesses (стол+ы probing a 4-letter word).
+    # Re-admit those ru.wiktionary has its own Russian ENTRY for (a POS category, not just a
+    # form page): селям, умами, расам read as plurals only to pymorphy; торги/кадры/нравы
+    # are plurals with a meaning of their own. They become guesses with definitions.
+    lk = pack / "plural_lookalikes.txt"
+    lookalikes = [w.strip() for w in lk.read_text("utf-8").splitlines() if w.strip()] if lk.exists() else []
+    fetch(lookalikes, cache, glosses=False, need_page=True)
+    # Its OWN page: redirects are followed (for ё pages), so домов lands on дом -- not a rescue.
+    rescued = [w for w in lookalikes if _russian_pos(cache.get(w, {}).get("cats", []))
+               and cache[w].get("page", "").replace("ё", "е") == w]
+    if rescued:
+        ag = pack / "allowed_guesses.txt"
+        guesses = {w.strip() for w in ag.read_text("utf-8").splitlines() if w.strip()}
+        ag.write_text("\n".join(sorted(guesses | set(rescued))) + "\n", encoding="utf-8")
+        headwords = sorted(set(headwords) | set(rescued))
+
     words = headwords if not args.limit else headwords[:args.limit]
     fetch(words, cache)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -336,6 +355,8 @@ def main() -> int:
           f"(names/toponyms/absent). mature-gated {len(vulgar)} vulgar words (kept in pool).",
           file=sys.stderr)
     print(f"  definitions: {defined}/{len(headwords)} headwords have a gloss", file=sys.stderr)
+    print(f"  plural look-alikes re-admitted as guesses: {len(rescued)}/{len(lookalikes)} "
+          f"({' '.join(rescued)})", file=sys.stderr)
     return 0
 
 

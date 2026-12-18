@@ -99,7 +99,12 @@ def main() -> None:
             key = (m.group(1).lower(), bs.get("definition")) if bs else None
             if bs and key not in seen:
                 seen.add(key)
-                senses.append({"pos_label": m.group(1).lower(), "definition": bs["definition"],
+                # label with the base word -- unless the base sense is foreign ('Estonian'):
+                # keep that label, so find_nonword_guesses still sees a foreign-only entry
+                # (sepad = plural of Estonian sepp must not pass as English).
+                label = bs.get("pos_label", "")
+                senses.append({"pos_label": m.group(1).lower() if label.islower() else label,
+                               "definition": bs["definition"],
                                "source": bs.get("source", "wiktionary")})
         if senses:
             records.append({"word": w, "senses": senses, "examples": []})

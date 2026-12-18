@@ -6,8 +6,8 @@
   },
   "counts": {
     "easy": 135,
-    "medium": 225,
-    "hard": 539
+    "medium": 224,
+    "hard": 537
   },
   "tiers": {
     "easy": [
@@ -330,7 +330,6 @@
       "tenon",
       "boric",
       "asean",
-      "khoja",
       "sepal",
       "penna",
       "loess",
@@ -570,7 +569,6 @@
       "veery",
       "perse",
       "cleek",
-      "ferly",
       "rumen",
       "scaup",
       "droid",
@@ -635,7 +633,6 @@
       "diazo",
       "stria",
       "dowel",
-      "lyart",
       "filum",
       "motte",
       "wader",

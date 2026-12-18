@@ -221,12 +221,14 @@ def main() -> int:
     # Answers: base-form headwords that appear in EITHER corpus, ranked by a blended
     # frequency = geometric mean of RNC ipm and subtitle ipm (both per-million, so the
     # scales match). A word missing from one corpus gets a FLOOR there (half the rarest
-    # ipm that corpus recorded), NOT zero: absence from the balanced/older corpus lowers
-    # a word mildly instead of dumping it to the bottom or being ignored entirely. Every
+    # ipm that corpus recorded), NOT zero. But a word absent from RNC ranks below EVERY
+    # RNC word: subtitle counts are per surface form, so a rare lemma inherits the counts
+    # of a name (морин <- Maureen, эрика) or of another word's inflection (парка <- парк).
+    # RNC (lemma-based) decides whether a word is common at all. Every
     # real word stays a candidate -- rare legit words (коала, фарси) just rank into hard;
     # eligibility (enrich_russian) removes non-words/names. Then demote masc-past verb-form
     # homograph traps and letter-blend so difficulty tracks how hard the word is to SOLVE.
-    pool = [w for w in base_forms if w in rnc or w in sub_ipm]
+    pool = [w for w in sorted(base_forms) if w in rnc or w in sub_ipm]  # sorted: ties stay stable
     if args.min_ipm > 0:
         pool = [w for w in pool if rnc.get(w, 0.0) >= args.min_ipm or sub_ipm.get(w, 0.0) >= args.min_ipm]
     verb_traps = sorted(w for w in pool if is_verb_past_dominant(w))
@@ -237,7 +239,7 @@ def main() -> int:
     def blended(w: str) -> float:
         return math.sqrt(rnc.get(w, floor_rnc) * sub_ipm.get(w, floor_sub))
 
-    answers = letter_blend_order(sorted(pool, key=blended, reverse=True))
+    answers = letter_blend_order(sorted(pool, key=lambda w: (w in rnc, blended(w)), reverse=True))
     print(f"  demoted {len(verb_traps)} masc-past verb-form traps from answers: {' '.join(verb_traps)}",
           file=sys.stderr)
 
@@ -247,9 +249,9 @@ def main() -> int:
     # упорн, зажгл), typos (ааааа), and names/toponyms (иван, дубай, таити). Smuggled
     # plurals of <=4-letter words (столы, факты) are disallowed; answers are always kept.
     answer_set = set(answers)
-    allowed = sorted(w for w in candidates
-                     if (w in answer_set or (is_known(w) and not is_proper_only(w)))
-                     and (w in answer_set or not is_smuggled_plural(w)))
+    real = {w for w in candidates if w in answer_set or (is_known(w) and not is_proper_only(w))}
+    lookalikes = sorted(w for w in real if w not in answer_set and is_smuggled_plural(w))
+    allowed = sorted(real - set(lookalikes))
 
     n = len(answers)
     easy_end, medium_end = round(n * args.easy), round(n * args.medium)
@@ -261,6 +263,10 @@ def main() -> int:
     # Dictionary headwords to define/eligibility-check in Phase 2 (bounded, unlike the
     # full guess list): the base forms. enrich_russian reads this, not allowed_guesses.
     (out / "base_forms.txt").write_text("\n".join(sorted(base_forms)) + "\n", encoding="utf-8")
+    # Blocked plural look-alikes: enrich_russian re-admits the ones ru.wiktionary has its OWN
+    # Russian entry for -- words pymorphy only reads as a plural (селям 'greeting', not сель+ям;
+    # умами 'the taste') and plurals with a meaning of their own (торги, кадры, нравы).
+    (out / "plural_lookalikes.txt").write_text("\n".join(lookalikes) + "\n", encoding="utf-8")
     (out / "tiers.json").write_text(json.dumps(
         {"boundaries": {"easy_fraction": args.easy, "medium_fraction": args.medium, "total": n},
          "counts": {k: len(v) for k, v in tiers.items()}, "tiers": tiers},
